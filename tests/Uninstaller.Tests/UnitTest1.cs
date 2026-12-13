@@ -1,4 +1,4 @@
-﻿using Uninstaller.Core;
+using Uninstaller.Core;
 using Uninstaller.Engine;
 
 namespace Uninstaller.Tests;
@@ -24,7 +24,7 @@ public class PathSafetyTests
     [Fact]
     public void DirectoryOnlyCandidate_IsNotPortableByDefault()
     {
-        var root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {
@@ -42,7 +42,7 @@ public class PathSafetyTests
     [Fact]
     public void PortableDirectoryWithUserSave_IsNotSelectedByDefault()
     {
-        var root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {
@@ -89,7 +89,7 @@ public class PathSafetyTests
 
 public sealed class OperationTests : IDisposable
 {
-    private readonly string _root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
     private readonly string _data;
 
     public OperationTests()

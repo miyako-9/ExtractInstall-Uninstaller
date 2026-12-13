@@ -6,7 +6,7 @@ namespace Uninstaller.Tests;
 
 public sealed class V08Tests : IDisposable
 {
-    private readonly string _root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
 
     public V08Tests() => Directory.CreateDirectory(_root);
 

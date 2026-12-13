@@ -5,7 +5,7 @@ namespace Uninstaller.Tests;
 
 public sealed class SubpackageTests : IDisposable
 {
-    private readonly string _container = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+    private readonly string _container = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
 
     public SubpackageTests() => Directory.CreateDirectory(_container);
 

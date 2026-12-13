@@ -102,7 +102,7 @@ public sealed class DiscoveryTests
     [Fact]
     public void InstalledDomainUnmatched_IsDeniedAndCannotCreatePlan()
     {
-        var root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {

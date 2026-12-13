@@ -100,7 +100,7 @@ public sealed class V05ClassifierTests
 
 public sealed class V05ProtectionTests : IDisposable
 {
-    private readonly string _root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
 
     public V05ProtectionTests() => Directory.CreateDirectory(_root);
 
@@ -154,7 +154,7 @@ public sealed class V05ProtectionTests : IDisposable
 
 public sealed class V05DiscoveryTests : IDisposable
 {
-    private readonly string _root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
 
     public V05DiscoveryTests() => Directory.CreateDirectory(_root);
 

@@ -29,7 +29,7 @@ public sealed class V06StageAndDataRootTests
     [Fact]
     public void CreatePlan_MarksMainDirectoryAsStageOne()
     {
-        var root = Path.Combine(@"E:\uninstaller\.test-temp", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.Combine(Path.GetTempPath(), "uninstaller-tests"), Guid.NewGuid().ToString("N"));
         var package = Path.Combine(root, "StageApp");
         Directory.CreateDirectory(package);
         File.WriteAllText(Path.Combine(package, "StageApp.exe"), new string('x', 2048));

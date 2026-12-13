@@ -34,4 +34,6 @@ jobs:
           files: |
             portable-uninstaller-gui-v*.zip
             portable-uninstaller-cli-v*.zip
+          body_path: v1.0-rc2.4-发布说明.md
+          prerelease: true
           fail_on_unmatched_files: true

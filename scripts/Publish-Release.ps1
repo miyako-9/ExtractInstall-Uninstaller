@@ -17,7 +17,7 @@ if ([string]::IsNullOrWhiteSpace($ShortVersion)) {
     $ShortVersion = $Version -replace '^1\.0\.0-', '1.0-'
 }
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 $publish = Join-Path $projectRoot 'publish'
 $standalone = Join-Path $publish 'standalone'
 $dist = Join-Path $publish 'dist'

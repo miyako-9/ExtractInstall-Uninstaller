@@ -6,10 +6,9 @@
 
 ## 立即运行
 
-- 图形界面：`启动卸载工具.cmd`，或直接运行 `publish\standalone\Uninstaller.Ui\Uninstaller.Ui.exe`。
-- 需要清理 HKLM、系统环境变量、服务或部分计划任务时，以管理员身份运行。
+普通用户请到 [Releases](https://github.com/miyako-9/miyako/releases) 下载 GUI 包（`portable-uninstaller-gui-...-win-x64.zip`），解压后运行主程序；需要清理 HKLM、系统环境变量、服务或部分计划任务时，以管理员身份运行。
 
-发布分两个独立包：**GUI 包**面向普通用户（自包含单文件 + 框架依赖备选）；**CLI 包**面向专业人员与自动化/AI 调用，与 GUI 共用同一后端，命令行用法见 CLI 包内《命令行使用说明》。`publish\standalone\` 为自包含单文件（推荐，目标机无需安装 .NET）；框架依赖备选需 .NET 11 Windows Desktop Runtime。源码构建需要 .NET 11 SDK。一键发布：`pwsh .\scripts\Publish-Release.ps1 -Version 1.0.0-rc2.4`。
+发布分两个独立包：**GUI 包**面向普通用户（自包含单文件，目标机无需安装 .NET）；**CLI 包**面向专业人员与自动化/AI 调用，与 GUI 共用同一后端，命令行用法见 CLI 包内《命令行使用说明》。从源码构建需要 .NET 11 SDK；一键发布：`pwsh .\scripts\Publish-Release.ps1 -Version 1.0.0-rc2.4`。
 
 ## 图形界面使用顺序
 

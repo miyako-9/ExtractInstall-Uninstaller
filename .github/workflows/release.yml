@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.100"
+
+      - name: Build and test
+        run: dotnet test Uninstaller.slnx -c Release --verbosity minimal
+
+      - name: Publish GUI and CLI packages
+        shell: pwsh
+        run: pwsh ./scripts/Publish-Release.ps1 -Version "${GITHUB_REF_NAME#v}"
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            绿色软件卸载工具-v*.zip
+            绿色软件卸载工具-CLI-v*.zip
+          fail_on_unmatched_files: true

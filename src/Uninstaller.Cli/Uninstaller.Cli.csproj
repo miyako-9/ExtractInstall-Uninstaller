@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Uninstaller.Core\Uninstaller.Core.csproj" />
+    <ProjectReference Include="..\Uninstaller.Engine\Uninstaller.Engine.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Uninstaller.Cli</AssemblyName>
+    <Product>绿色软件卸载工具</Product>
+    <Description>解压/便携软件证据链卸载与残留清理（命令行）</Description>
+    <Company>PortableUninstaller</Company>
+    <Copyright>PortableUninstaller</Copyright>
+    <Version>1.0.0-rc2.4</Version>
+  </PropertyGroup>
+
+</Project>

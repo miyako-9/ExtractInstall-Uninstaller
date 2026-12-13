@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Uninstaller.Core/Uninstaller.Core.csproj" />
+    <Project Path="src/Uninstaller.Engine/Uninstaller.Engine.csproj" />
+    <Project Path="src/Uninstaller.Cli/Uninstaller.Cli.csproj" />
+    <Project Path="src/Uninstaller.Ui/Uninstaller.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Uninstaller.Tests/Uninstaller.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,33 @@
+# --- .NET 构建输出 ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# --- 发布产物 / 压缩包（作为 GitHub Release 资产上传，不入库） ---
+publish/
+release-assets/
+*.zip
+*.exe
+
+# --- 运行时数据（备份、扫描缓存、审计/崩溃日志） ---
+cleanup-data/
+*.log
+crash-*.log
+
+# --- 临时目录与端到端验收产物 ---
+.test-temp/
+.e2e/
+.smoke/
+.scan-smoke.log
+e2e-*.json
+e2e-*-log.txt
+
+# --- 内部历史迭代记录（不随公开仓库分发） ---
+优化方案-*.md
+v0.*-优化说明.md
+rc1-*.md
+rc1-*.txt
+卸载工具实施路线图.md

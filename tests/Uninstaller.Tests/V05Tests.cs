@@ -91,8 +91,8 @@ public sealed class V05ClassifierTests
     [Fact]
     public void NameAmbiguous_FlagsShortOrGenericFolderNames()
     {
-        Assert.True(CandidateClassifier.IsNameAmbiguous(Profile(@"E:\aaaaaaaaaaaaaaa\2\2")));
-        Assert.True(CandidateClassifier.IsNameAmbiguous(Profile(@"C:\Users\hui\Downloads\Programs")));
+        Assert.True(CandidateClassifier.IsNameAmbiguous(Profile(@"E:\Apps\proj\2\2")));
+        Assert.True(CandidateClassifier.IsNameAmbiguous(Profile(@"C:\Users\user\Downloads\Programs")));
         Assert.False(CandidateClassifier.IsNameAmbiguous(Profile(@"E:\Cisco Packet Tracer 9.0.1", product: "Cisco Packet Tracer")));
         Assert.False(CandidateClassifier.IsNameAmbiguous(Profile(@"E:\dev-tools\redis", product: "Redis")));
     }

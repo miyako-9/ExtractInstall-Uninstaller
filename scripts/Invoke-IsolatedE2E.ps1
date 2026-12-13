@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 $cli = Join-Path $projectRoot 'src\Uninstaller.Cli\bin\Debug\net11.0-windows\Uninstaller.Cli.dll'
 $root = Join-Path $projectRoot '.e2e\PortableDemo'
 $key = 'HKCU:\Software\PortableUninstallerE2E'

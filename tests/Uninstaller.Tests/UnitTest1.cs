@@ -60,7 +60,7 @@ public class PathSafetyTests
     [Fact]
     public void ProtectedWindowsDirectory_IsDenied()
     {
-        var evaluator = new RiskEvaluator(@"E:\uninstaller");
+        var evaluator = new RiskEvaluator(@"C:\Apps\UninstallerTool");
         var item = new ResidualItem { Kind = ResidualKind.Directory, Target = Environment.GetFolderPath(Environment.SpecialFolder.Windows) };
         evaluator.Evaluate(item, new SoftwareProfile { InstallRoot = @"E:\Apps\Demo" });
         Assert.Equal(ProtectionVerdict.Deny, item.Verdict);
@@ -70,7 +70,7 @@ public class PathSafetyTests
     [Fact]
     public void UnrelatedDirectory_IsDenied()
     {
-        var evaluator = new RiskEvaluator(@"E:\uninstaller");
+        var evaluator = new RiskEvaluator(@"C:\Apps\UninstallerTool");
         var item = new ResidualItem { Kind = ResidualKind.Directory, Target = @"E:\Unrelated\Data" };
         evaluator.Evaluate(item, new SoftwareProfile { InstallRoot = @"E:\Apps\Demo", Name = "Demo" });
         Assert.Equal(ProtectionVerdict.Deny, item.Verdict);

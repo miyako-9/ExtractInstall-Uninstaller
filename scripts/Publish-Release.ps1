@@ -65,8 +65,8 @@ Copy-Item (Join-Path $projectRoot '命令行使用说明.txt') $cliStage
 Set-Content -LiteralPath (Join-Path $guiStage '绿色软件卸载工具.cmd') -Value ('@echo off' + "`r`n" + 'start "" "%~dp0Uninstaller.Ui.exe"') -Encoding ASCII
 Set-Content -LiteralPath (Join-Path $cliStage '卸载工具命令行.cmd') -Value ('@echo off' + "`r`n" + '"%~dp0Uninstaller.Cli.exe" %*') -Encoding ASCII
 
-$guiZip = Join-Path $projectRoot "绿色软件卸载工具-v$ShortVersion-win-x64.zip"
-$cliZip = Join-Path $projectRoot "绿色软件卸载工具-CLI-v$ShortVersion-win-x64.zip"
+$guiZip = Join-Path $projectRoot "portable-uninstaller-gui-v$ShortVersion-win-x64.zip"
+$cliZip = Join-Path $projectRoot "portable-uninstaller-cli-v$ShortVersion-win-x64.zip"
 Compress-Archive -Path (Join-Path $guiStage '*') -DestinationPath $guiZip -Force
 Compress-Archive -Path (Join-Path $cliStage '*') -DestinationPath $cliZip -Force
 

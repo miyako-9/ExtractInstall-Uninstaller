@@ -32,6 +32,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            绿色软件卸载工具-v*.zip
-            绿色软件卸载工具-CLI-v*.zip
+            portable-uninstaller-gui-v*.zip
+            portable-uninstaller-cli-v*.zip
           fail_on_unmatched_files: true

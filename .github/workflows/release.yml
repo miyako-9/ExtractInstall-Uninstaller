@@ -24,7 +24,9 @@ jobs:
 
       - name: Publish GUI and CLI packages
         shell: pwsh
-        run: pwsh ./scripts/Publish-Release.ps1 -Version "${GITHUB_REF_NAME#v}"
+        run: |
+          $ver = $env:GITHUB_REF_NAME.TrimStart('v')
+          ./scripts/Publish-Release.ps1 -Version $ver
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2

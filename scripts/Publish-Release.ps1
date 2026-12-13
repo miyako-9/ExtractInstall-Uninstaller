@@ -13,6 +13,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($Version)) { $Version = "1.0.0-rc2.4" }
 if ([string]::IsNullOrWhiteSpace($ShortVersion)) {
     $ShortVersion = $Version -replace '^1\.0\.0-', '1.0-'
 }

@@ -3,6 +3,7 @@
 ![CI](https://github.com/miyako-9/miyako/actions/workflows/ci.yml/badge.svg)
 
 基于 C# / .NET 11 / WinForms 的可运行原型。用于发现解压即用的软件，按证据链列出文件、注册表、服务、计划任务和环境变量残留，经人工勾选后备份清理，并支持回滚。
+注意：通过安装程序安装的软件不能使用此软件删除
 
 ## 立即运行
 

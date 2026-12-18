@@ -38,10 +38,10 @@ public sealed class HelpDialog : Form
     {
         var builder = new StringBuilder();
         builder.AppendLine("一、工具用途");
-        builder.AppendLine("用于发现“解压即用”的绿色/便携软件，按证据链列出文件、目录、注册表、防火墙规则、最近使用记录、服务、计划任务和环境变量残留；人工勾选确认后先备份再清理，并可回滚。本工具不接管正规安装版软件，请使用系统卸载器。");
+        builder.AppendLine("用于发现“解压即用”的解压/便携软件，按证据链列出文件、目录、注册表、防火墙规则、最近使用记录、服务、计划任务和环境变量残留；人工勾选确认后先备份再清理，并可回滚。本工具不接管正规安装版软件，请使用系统卸载器。");
         builder.AppendLine();
         builder.AppendLine("二、操作步骤");
-        builder.AppendLine("1. 点击“扫描候选”，或点击“选择软件目录”直接指定绿色软件主目录。");
+        builder.AppendLine("1. 点击“扫描候选”，或点击“选择软件目录”直接指定解压软件主目录。");
         builder.AppendLine("2. 核对候选的主程序、发布者、版本和证据来源；在候选左侧勾选小方框纳入批量处理，单击行仅查看证据。");
         builder.AppendLine("3. 点击“生成清理计划”。此步只扫描，不删除。多选时为每个软件分别生成独立计划和独立备份目录。");
         builder.AppendLine("4. 逐项检查目标路径、命中证据和保护判定，再决定是否勾选。默认只勾选高置信度且允许清理的项目。");

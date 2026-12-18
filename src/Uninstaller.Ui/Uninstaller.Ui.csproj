@@ -12,7 +12,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>Uninstaller.Ui</AssemblyName>
-    <Product>绿色软件卸载工具</Product>
+    <Product>解压软件卸载工具</Product>
     <Description>解压/便携软件证据链卸载与残留清理</Description>
     <Company>PortableUninstaller</Company>
     <Copyright>PortableUninstaller</Copyright>

@@ -1,13 +1,13 @@
-# 绿色软件卸载工具
+# 解压软件卸载工具
 
-![CI](https://github.com/miyako-9/miyako/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/miyako-9/ExtractInstall-Uninstaller/actions/workflows/ci.yml/badge.svg)
 
 基于 C# / .NET 11 / WinForms 的可运行原型。用于发现解压即用的软件，按证据链列出文件、注册表、服务、计划任务和环境变量残留，经人工勾选后备份清理，并支持回滚。
 注意：通过安装程序安装的软件不能使用此软件删除
 
 ## 立即运行
 
-普通用户请到 [Releases](https://github.com/miyako-9/miyako/releases) 下载 GUI 包（`portable-uninstaller-gui-...-win-x64.zip`），解压后运行主程序；需要清理 HKLM、系统环境变量、服务或部分计划任务时，以管理员身份运行。
+普通用户请到 [Releases](https://github.com/miyako-9/ExtractInstall-Uninstaller/releases) 下载 GUI 包（`portable-uninstaller-gui-...-win-x64.zip`），解压后运行主程序；需要清理 HKLM、系统环境变量、服务或部分计划任务时，以管理员身份运行。
 
 发布分两个独立包：**GUI 包**面向普通用户（自包含单文件，目标机无需安装 .NET）；**CLI 包**面向专业人员与自动化/AI 调用，与 GUI 共用同一后端，命令行用法见 CLI 包内《命令行使用说明》。从源码构建需要 .NET 11 SDK；一键发布：`pwsh .\scripts\Publish-Release.ps1 -Version 1.0.0-rc2.4`。
 
@@ -22,7 +22,7 @@
 
 ## 图形界面使用顺序
 
-1. 点击“扫描候选”，或点击“选择软件目录”直接指定绿色软件主目录。
+1. 点击“扫描候选”，或点击“选择软件目录”直接指定解压软件主目录。
 2. 核对候选的主程序、发布者、版本和证据来源。在候选左侧勾选小方框纳入批量处理；单击行仅用于查看证据。默认列表显示应用与游戏类候选：高置信度（白色）、中等置信度解压包（黄色，整目录清理需人工确认）；运行时/驱动包默认折叠，可通过筛选器查看；纯组件进入“低置信度/组件”分组；“安装域存疑”组不能生成清理计划。名称过短或含混的目录会标注“名称歧义”。
 3. 指定软件容器目录（如存放多个解压游戏的文件夹）时，会自动递归识别其中的子包；同一软件的组件目录折叠到主画像；同产品多副本相邻显示并标注副本数，清理计划一次只处理选中的一个副本。
 4. 点击“生成清理计划”。此步只扫描，不删除。多选时为每个软件分别生成独立计划和独立备份目录；点击候选可切换查看各计划的残留清单。

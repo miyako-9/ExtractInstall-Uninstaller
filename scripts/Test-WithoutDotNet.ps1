@@ -45,7 +45,7 @@ try {
     Start-Sleep -Seconds 7
     if ($ui.HasExited) { throw "自包含 UI 提前退出：$($ui.ExitCode)" }
     $ui.Refresh()
-    if ($ui.MainWindowTitle -notlike '*绿色软件卸载工具*') { throw "UI 主窗口未就绪：$($ui.MainWindowTitle)" }
+    if ($ui.MainWindowTitle -notlike '*解压软件卸载工具*') { throw "UI 主窗口未就绪：$($ui.MainWindowTitle)" }
     $systemRuntimeModules = @($ui.Modules | Where-Object { $_.FileName -like 'C:\Program Files\dotnet\*' })
     "自包含 UI：启动成功；标题=$($ui.MainWindowTitle)；系统运行时模块数=$($systemRuntimeModules.Count)"
     if ($systemRuntimeModules.Count -gt 0) {

@@ -156,7 +156,7 @@ static List<string> ValuesAfter(string[] args, string name)
     return values;
 }
 static void Help() => Console.WriteLine("""
-绿色软件卸载工具（默认只扫描，不删除）
+解压软件卸载工具（默认只扫描，不删除）
 
 scan [--root <目录>] [--all-dirs]       扫描候选；指定 root 时默认递归识别其子包
      [--no-subpackages]                 关闭指定目录的子包递归

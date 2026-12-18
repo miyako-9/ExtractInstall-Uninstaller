@@ -25,7 +25,7 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         Font = new Font("Microsoft YaHei UI", 9F);
-        Text = "绿色软件卸载工具 v1.0-rc2.4 - 证据链清理";
+        Text = "解压软件卸载工具 v1.0-rc2.4 - 证据链清理";
         Width = 1320;
         Height = 840;
         MinimumSize = new Size(1180, 720);
@@ -210,7 +210,7 @@ public partial class Form1 : Form
             var hidden = result.Profiles.Count(x => x.Category is CandidateCategory.RuntimeSdk or CandidateCategory.DriverPackage);
             _status.Text = $"扫描完成：{result.Profiles.Count(x => x.Strength == EvidenceStrength.High)} 个高置信度候选，{result.Profiles.Count(x => x.Strength == EvidenceStrength.Medium)} 个解压包（需确认）。未执行删除。\r\n" +
                 $"另有 {hidden} 个运行时/驱动包（切换筛选查看）；低置信度 {result.LowConfidenceProfiles.Count} 项；安装域存疑 {result.InstalledDomainProfiles.Count} 项；已排除安装版 {result.SkippedInstalled.Count} 个。";
-            if (result.Profiles.Count == 0) _details.Text = "未发现绿色候选。可切换筛选器查看低置信度或安装域存疑目录，也可点击“选择软件目录”直接指定绿色软件目录。\r\n" + string.Join("\r\n", result.Warnings);
+            if (result.Profiles.Count == 0) _details.Text = "未发现解压候选。可切换筛选器查看低置信度或安装域存疑目录，也可点击“选择软件目录”直接指定解压软件目录。\r\n" + string.Join("\r\n", result.Warnings);
         });
     }
 
@@ -282,7 +282,7 @@ public partial class Form1 : Form
 
     private void Browse_Click(object? sender, EventArgs e)
     {
-        using var dialog = new FolderBrowserDialog { Description = "选择绿色软件的主目录（不是单个 exe）", ShowNewFolderButton = false };
+        using var dialog = new FolderBrowserDialog { Description = "选择解压软件的主目录（不是单个 exe）", ShowNewFolderButton = false };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         try
         {
@@ -310,7 +310,7 @@ public partial class Form1 : Form
         var blocked = profiles.Where(p => p.Kind == InstallKind.InstalledDomainUnmatched).ToList();
         if (blocked.Count > 0)
         {
-            MessageBox.Show(this, $"安装域存疑目录不能生成清理计划：{string.Join("、", blocked.Select(x => x.DisplayName))}。请使用系统卸载器，或确认它是独立绿色软件后从其非安装域目录添加。", "已阻止", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, $"安装域存疑目录不能生成清理计划：{string.Join("、", blocked.Select(x => x.DisplayName))}。请使用系统卸载器，或确认它是独立解压软件后从其非安装域目录添加。", "已阻止", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         await RunBusy("正在生成证据链清理计划……", async () =>

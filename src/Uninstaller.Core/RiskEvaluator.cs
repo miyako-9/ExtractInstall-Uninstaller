@@ -93,7 +93,7 @@ public sealed class RiskEvaluator
                 item.Reason = profile.Kind switch
                 {
                     InstallKind.Installed => "安装版软件必须由系统卸载器处理",
-                    InstallKind.InstalledDomainUnmatched => "候选位于安装程序目录域，未证明是独立绿色软件，禁止整目录清理",
+                    InstallKind.InstalledDomainUnmatched => "候选位于安装程序目录域，未证明是独立解压软件，禁止整目录清理",
                     _ => "自动候选身份不够明确，必须人工确认，默认不勾选"
                 };
                 return;

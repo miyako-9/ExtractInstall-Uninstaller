@@ -62,7 +62,7 @@ Copy-Item (Join-Path $standalone 'Uninstaller.Ui\*') $guiStage -Recurse
 Copy-Item (Join-Path $standalone 'Uninstaller.Cli\*') $cliStage -Recurse
 Copy-Item (Join-Path $projectRoot '命令行使用说明.txt') $cliStage
 
-Set-Content -LiteralPath (Join-Path $guiStage '绿色软件卸载工具.cmd') -Value ('@echo off' + "`r`n" + 'start "" "%~dp0Uninstaller.Ui.exe"') -Encoding ASCII
+Set-Content -LiteralPath (Join-Path $guiStage '解压软件卸载工具.cmd') -Value ('@echo off' + "`r`n" + 'start "" "%~dp0Uninstaller.Ui.exe"') -Encoding ASCII
 Set-Content -LiteralPath (Join-Path $cliStage '卸载工具命令行.cmd') -Value ('@echo off' + "`r`n" + '"%~dp0Uninstaller.Cli.exe" %*') -Encoding ASCII
 
 $guiZip = Join-Path $projectRoot "portable-uninstaller-gui-v$ShortVersion-win-x64.zip"

@@ -11,7 +11,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>Uninstaller.Cli</AssemblyName>
-    <Product>绿色软件卸载工具</Product>
+    <Product>解压软件卸载工具</Product>
     <Description>解压/便携软件证据链卸载与残留清理（命令行）</Description>
     <Company>PortableUninstaller</Company>
     <Copyright>PortableUninstaller</Copyright>

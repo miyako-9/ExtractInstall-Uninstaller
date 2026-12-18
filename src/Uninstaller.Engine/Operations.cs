@@ -50,7 +50,7 @@ public sealed class PlanService
             throw new DirectoryNotFoundException("软件主目录不存在，请重新扫描或手动选择");
         if (PathSafety.IsProtected(profile.InstallRoot)) throw new InvalidOperationException("系统目录不能作为软件主目录");
         if (profile.Kind == InstallKind.Installed) throw new InvalidOperationException("检测到安装版卸载项，本工具不接管，请使用系统卸载器");
-        if (profile.Kind == InstallKind.InstalledDomainUnmatched) throw new InvalidOperationException($"目录位于安装域“{profile.InstallDomain}”且未证明是独立绿色软件，已阻止生成清理计划");
+        if (profile.Kind == InstallKind.InstalledDomainUnmatched) throw new InvalidOperationException($"目录位于安装域“{profile.InstallDomain}”且未证明是独立解压软件，已阻止生成清理计划");
         if (string.IsNullOrWhiteSpace(profile.PrimaryExe) || !File.Exists(profile.PrimaryExe) || !PathSafety.IsUnder(profile.PrimaryExe, profile.InstallRoot))
             throw new InvalidOperationException("主目录内必须存在可执行文件，且主程序必须位于该目录内；拒绝把任意数据文件夹当作软件卸载");
         options ??= new ScanOptions();

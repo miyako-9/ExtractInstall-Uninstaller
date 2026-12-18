@@ -171,7 +171,7 @@ public sealed class InstalledDetector
             if (identityMatch && PathSafety.IsUnder(directory, profileRoot)) return true;
         }
 
-        // 安装域内允许产品+发布者辅助判断；安装域外还必须有直接快捷方式证据和一致版本，避免同名绿色软件被误排除。
+        // 安装域内允许产品+发布者辅助判断；安装域外还必须有直接快捷方式证据和一致版本，避免同名解压软件被误排除。
         return identityMatch && (GetInstallDomain(profileRoot).Length > 0 ||
             (HasDirectEvidence(profile) && VersionsMatch(profile.Version, entry)));
     }
